@@ -4,10 +4,22 @@ import './globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
 
+const description = 'Tesla and Rivian specialists in Kamloops, BC. Pre-owned EVs, plus EV service, parts and repairs. Part of CRU-Tech Auto. Call 250-828-8761.'
+
 export const metadata: Metadata = {
-  title: 'The EV Store | Used Tesla Vehicles Kamloops',
-  description: 'Premium pre-owned Tesla vehicles in Kamloops, BC. Model S, 3, X, Y available. Service, parts, and repairs. Call 250-828-8761.',
-  keywords: 'Tesla, used Tesla, EV, electric vehicles, Kamloops, Model 3, Model Y, Model S, Model X',
+  metadataBase: new URL('https://theevstore.ca'),
+  title: 'The EV Store | Tesla & Rivian Specialists in Kamloops',
+  description,
+  keywords: 'Tesla, Rivian, used Tesla, used Rivian, EV, electric vehicles, Kamloops, Model 3, Model Y, Model S, Model X, R1T, R1S',
+  openGraph: {
+    title: 'The EV Store | Tesla & Rivian Specialists in Kamloops',
+    description,
+    url: 'https://theevstore.ca',
+    siteName: 'The EV Store',
+    locale: 'en_CA',
+    type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'The EV Store, Kamloops' }],
+  },
 }
 
 export default function RootLayout({

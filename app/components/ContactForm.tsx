@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Send, CheckCircle } from 'lucide-react'
 
-const EMAIL = 'theevstore@gmail.com'
+const EMAIL = 'crukamloops@gmail.com'
 // Set NEXT_PUBLIC_FORM_ENDPOINT (e.g. a Formspree URL) in Vercel to receive
 // submissions directly. Without it, the form opens the visitor's email app.
 const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT

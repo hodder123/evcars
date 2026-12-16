@@ -17,10 +17,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center">
             <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
-              Premium <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">Tesla</span> Vehicles
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">Tesla</span> &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">Rivian</span> Specialists
             </h1>
             <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
-              Kamloops&apos; trusted source for pre-owned Tesla vehicles. Quality inspected, competitively priced, with full service and parts support.
+              Kamloops&apos; source for pre-owned Tesla and Rivian vehicles, with EV service and parts support from our shop at 419 Mount Paul Way.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link 
@@ -146,7 +146,7 @@ export default function Home() {
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white mb-4">Our Services</h2>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              From sales to service, we&apos;re your complete Tesla solution in Kamloops
+              From sales to service, we&apos;re your EV shop in Kamloops
             </p>
           </div>
           
@@ -188,7 +188,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-white mb-4">Ready to Go Electric?</h2>
           <p className="text-gray-400 mb-8">
-            Visit our showroom in Kamloops or give us a call. Let us help you find the perfect Tesla.
+            Visit us at 419 Mount Paul Way in Kamloops or give us a call. Let us help you find the right EV.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link 

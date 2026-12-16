@@ -1,9 +1,15 @@
+import type { Metadata } from 'next'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Link from 'next/link'
 import { Calendar, User, ArrowRight } from 'lucide-react'
 import { blogPosts } from '../lib/blogPosts'
 
+
+export const metadata: Metadata = {
+  title: 'EV Blog | The EV Store Kamloops',
+  description: 'Tips and guides on buying, charging and owning a Tesla in Kamloops, from The EV Store.',
+}
 
 export default function BlogPage() {
   return (

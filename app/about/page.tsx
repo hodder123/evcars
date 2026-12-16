@@ -1,6 +1,12 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import type { Metadata } from 'next'
 import { MapPin, Phone, Mail, Clock, Zap, Shield, Truck } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'About The EV Store | Tesla & Rivian Specialists, Kamloops',
+  description: 'The EV Store is part of CRU-Tech Auto at 419 Mount Paul Way, Kamloops. We specialize in pre-owned Tesla and Rivian vehicles and EV service.',
+}
 
 export default function AboutPage() {
   return (
@@ -12,7 +18,7 @@ export default function AboutPage() {
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">About The EV Store</h1>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Kamloops&apos; premier destination for pre-owned Tesla vehicles and expert EV service.
+              Kamloops&apos; Tesla and Rivian specialists, for pre-owned EVs and EV service.
             </p>
           </div>
 
@@ -22,7 +28,7 @@ export default function AboutPage() {
               <p className="text-gray-400 mb-4">
                 The EV Store is part of{' '}
                 <a href="https://crutech.ca" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300">CRU-Tech Auto</a>,
-                {' '}the Kamloops shop for autobody and collision repair, mechanical work, detailing and tires. We share the same location at 419 Mount Paul Way.
+                {' '}the Kamloops shop for autobody and collision repair, mechanical work, detailing and tires. We share the same location at 419 Mount Paul Way, and we specialize in Tesla and Rivian vehicles.
               </p>
               <p className="text-gray-400 mb-4">
                 The EV Store was founded with a simple mission: to make premium electric vehicles accessible to everyone in Kamloops and the surrounding region. We believe in the future of sustainable transportation and are committed to helping our customers make the switch to electric.
@@ -61,8 +67,8 @@ export default function AboutPage() {
                   <Mail className="w-5 h-5 text-cyan-400 mt-1" />
                   <div>
                     <p className="text-white font-medium">Email</p>
-                    <a href="mailto:theevstore@gmail.com" className="text-gray-400 hover:text-cyan-400 transition-colors">
-                      theevstore@gmail.com
+                    <a href="mailto:crukamloops@gmail.com" className="text-gray-400 hover:text-cyan-400 transition-colors">
+                      crukamloops@gmail.com
                     </a>
                   </div>
                 </div>

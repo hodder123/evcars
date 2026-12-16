@@ -1,9 +1,15 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { allTeslas } from '../lib/teslaData'
 import CarImage from '../components/CarImage'
 import { Phone, Gauge, Battery, Zap, Users } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Used Teslas for Sale in Kamloops | The EV Store',
+  description: 'Pre-owned Tesla Model S, 3, X and Y for sale at The EV Store, 419 Mount Paul Way, Kamloops, BC. Call 250-828-8761 to ask about availability.',
+}
 
 export default function CarsPage() {
   return (
@@ -54,7 +60,7 @@ export default function CarsPage() {
                       alt={`${car.year} Tesla ${car.model}`}
                       className="hover:scale-105 transition-transform duration-300"
                     />
-                    <div className="absolute top-4 left-4">
+                    <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                       <span className={`px-3 py-1 rounded-full text-xs font-bold ${
                         car.condition === 'Excellent' ? 'bg-green-500 text-white' :
                         car.condition === 'Very Good' ? 'bg-blue-500 text-white' :
@@ -62,14 +68,12 @@ export default function CarsPage() {
                       }`}>
                         {car.condition}
                       </span>
-                    </div>
-                    {car.autopilot && (
-                      <div className="absolute top-4 right-16">
+                      {car.autopilot && (
                         <span className="px-3 py-1 bg-purple-600 text-white text-xs font-bold rounded-full">
                           Autopilot
                         </span>
-                      </div>
-                    )}
+                      )}
+                    </div>
                     <div className="absolute top-4 right-4">
                       <span className="px-3 py-1 bg-black/80 text-cyan-400 font-bold rounded-lg border border-cyan-400/30">
                         ${car.price.toLocaleString()}

@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   description: 'How The EV Store in Kamloops, BC handles the personal information you share through our website.',
 }
 
-// Change this one line if privacy questions should go to a different address.
-const PRIVACY_EMAIL = 'theevstore@gmail.com'
+// Change this line if privacy questions should go to a different address.
+const PRIVACY_EMAIL = 'crukamloops@gmail.com'
 
 const sections = [
   {

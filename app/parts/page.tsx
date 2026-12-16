@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { Battery, Wrench, Cpu, Car, Phone, ChevronRight } from 'lucide-react'
@@ -25,6 +26,11 @@ const partsCategories = [
     items: ['Suspension Parts', 'Brake Components', 'Steering', 'HVAC Parts']
   }
 ]
+
+export const metadata: Metadata = {
+  title: 'EV Parts & Accessories in Kamloops | The EV Store',
+  description: 'Ask The EV Store in Kamloops about parts and accessories for your EV. Call 250-828-8761 or send a request.',
+}
 
 export default function PartsPage() {
   return (

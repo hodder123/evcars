@@ -15,7 +15,7 @@ export default function Footer() {
               <span className="text-2xl font-bold text-white">EVStore</span>
             </div>
             <p className="text-gray-400 mb-4">
-              Your trusted source for pre-owned Tesla vehicles in Kamloops, BC. Quality inspected, competitively priced.
+              Tesla and Rivian specialists in Kamloops, BC. Pre-owned EVs, service and parts.
             </p>
             <p className="text-gray-400 mb-4">
               The EV Store is part of{' '}
@@ -27,9 +27,9 @@ export default function Footer() {
                 <Phone className="w-4 h-4" />
                 <span>250-828-8761</span>
               </a>
-              <a href="mailto:theevstore@gmail.com" className="flex items-center space-x-2 text-gray-300 hover:text-cyan-400 transition-colors">
+              <a href="mailto:crukamloops@gmail.com" className="flex items-center space-x-2 text-gray-300 hover:text-cyan-400 transition-colors">
                 <Mail className="w-4 h-4" />
-                <span>theevstore@gmail.com</span>
+                <span>crukamloops@gmail.com</span>
               </a>
               <div className="flex items-start space-x-2 text-gray-300">
                 <MapPin className="w-4 h-4 mt-1" />

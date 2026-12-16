@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { Wrench, Battery, Zap, Shield, Phone } from 'lucide-react'
@@ -29,6 +30,11 @@ const services = [
     price: 'Quote'
   }
 ]
+
+export const metadata: Metadata = {
+  title: 'EV Service & Repairs in Kamloops | The EV Store',
+  description: 'EV maintenance, battery service, charging system repairs and body work at 419 Mount Paul Way, Kamloops. Call 250-828-8761.',
+}
 
 export default function ServicesPage() {
   return (

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Header from '../../components/Header'
@@ -14,6 +15,16 @@ export function generateStaticParams() {
   return allTeslas.map((tesla) => ({
     id: tesla.id.toString(),
   }))
+}
+
+export function generateMetadata({ params }: PageProps): Metadata {
+  const car = getTeslaById(params.id)
+  if (!car) return {}
+  const name = `${car.year} Tesla ${car.model}`
+  return {
+    title: `${name}, ${car.mileage.toLocaleString()} km | The EV Store Kamloops`,
+    description: `${name} for sale at The EV Store in Kamloops, BC: $${car.price.toLocaleString()}, ${car.mileage.toLocaleString()} km. Call 250-828-8761 to ask about availability.`,
+  }
 }
 
 export default function CarDetailPage({ params }: PageProps) {
@@ -125,7 +136,7 @@ export default function CarDetailPage({ params }: PageProps) {
                 </a>
                 <div className="grid grid-cols-2 gap-3">
                   <a 
-                    href="mailto:info@theevstore.ca"
+                    href="mailto:crukamloops@gmail.com"
                     className="bg-gray-700 hover:bg-gray-600 text-white font-semibold py-3 rounded-lg transition-all flex items-center justify-center space-x-2"
                   >
                     <Mail className="w-4 h-4" />
@@ -197,7 +208,26 @@ export default function CarDetailPage({ params }: PageProps) {
         </div>
       </main>
 
-      <Footer />
+      {/* Call bar fixed to the bottom on phones */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-black/90 backdrop-blur-md border-t border-gray-800 px-4 py-3 grid grid-cols-2 gap-3">
+        <a
+          href="tel:2508288761"
+          className="bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-bold py-3 rounded-lg flex items-center justify-center space-x-2"
+        >
+          <Phone className="w-5 h-5" />
+          <span>Call</span>
+        </a>
+        <Link
+          href="/contact"
+          className="bg-gray-700 text-white font-semibold py-3 rounded-lg text-center"
+        >
+          Book a Test Drive
+        </Link>
+      </div>
+
+      <div className="pb-20 lg:pb-0">
+        <Footer />
+      </div>
     </div>
   )
 }

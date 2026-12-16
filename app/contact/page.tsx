@@ -1,7 +1,13 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ContactForm from '../components/ContactForm'
+import type { Metadata } from 'next'
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Contact The EV Store | Kamloops Tesla & Rivian Specialists',
+  description: 'Call 250-828-8761, email or visit us at 419 Mount Paul Way, Kamloops. Ask about a vehicle, book a test drive, service or parts.',
+}
 
 export default function ContactPage() {
   return (
@@ -13,7 +19,7 @@ export default function ContactPage() {
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Contact Us</h1>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Have questions? We&apos;re here to help. Reach out to us by phone, email, or visit our showroom.
+              Have questions? We&apos;re here to help. Reach out by phone or email, or visit us at 419 Mount Paul Way.
             </p>
           </div>
 
@@ -31,6 +37,14 @@ export default function ContactPage() {
                     <h3 className="text-lg font-semibold text-white">Visit Us</h3>
                     <p className="text-gray-400">419 Mount Paul Way</p>
                     <p className="text-gray-400">Kamloops, BC</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=419+Mount+Paul+Way+Kamloops+BC"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block mt-1 text-cyan-400 hover:text-cyan-300 transition-colors"
+                    >
+                      Get directions
+                    </a>
                   </div>
                 </div>
 
@@ -52,8 +66,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-white">Email Us</h3>
-                    <a href="mailto:theevstore@gmail.com" className="text-gray-400 hover:text-cyan-400 transition-colors">
-                      theevstore@gmail.com
+                    <a href="mailto:crukamloops@gmail.com" className="text-gray-400 hover:text-cyan-400 transition-colors">
+                      crukamloops@gmail.com
                     </a>
                   </div>
                 </div>
