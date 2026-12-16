@@ -2,16 +2,25 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import { allTeslas } from '../lib/teslaData'
+import { allTeslas, type Make } from '../lib/teslaData'
 import CarImage from '../components/CarImage'
 import { Phone, Gauge, Battery, Zap, Users } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Used Teslas for Sale in Kamloops | The EV Store',
-  description: 'Pre-owned Tesla Model S, 3, X and Y for sale at The EV Store, 419 Mount Paul Way, Kamloops, BC. Call 250-828-8761 to ask about availability.',
+  title: 'Used Tesla & Rivian for Sale in Kamloops | The EV Store',
+  description: 'Pre-owned Tesla and Rivian vehicles at The EV Store, 419 Mount Paul Way, Kamloops, BC. Call 250-828-8761 to ask about availability.',
 }
 
-export default function CarsPage() {
+const FILTERS: { label: string; make?: Make }[] = [
+  { label: 'All' },
+  { label: 'Tesla', make: 'Tesla' },
+  { label: 'Rivian', make: 'Rivian' },
+]
+
+export default function CarsPage({ searchParams }: { searchParams: { make?: string } }) {
+  const selected = FILTERS.find((f) => f.make && f.make.toLowerCase() === searchParams.make?.toLowerCase())?.make
+  const cars = selected ? allTeslas.filter((car) => car.make === selected) : allTeslas
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-900 to-black">
       <Header />
@@ -24,14 +33,14 @@ export default function CarsPage() {
               Vehicles for Sale
             </h1>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Browse our selection of quality pre-owned Tesla vehicles. Each vehicle is inspected and comes with a detailed history report.
+              Browse our selection of quality pre-owned Tesla and Rivian vehicles. Each vehicle is inspected and comes with a detailed history report.
             </p>
           </div>
 
           {/* Availability notice */}
           <div className="mb-8 p-5 bg-cyan-500/10 border border-cyan-400/30 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <p className="text-gray-300">
-              Our inventory changes often. Contact us to see what&apos;s available right now, or to find a specific Tesla.
+              Our inventory changes often. Contact us to see what&apos;s available right now, or to find a specific Tesla or Rivian.
             </p>
             <Link
               href="/contact"
@@ -41,23 +50,68 @@ export default function CarsPage() {
             </Link>
           </div>
 
-          {/* Vehicle Count */}
-          <div className="mb-8">
+          {/* Make filter + vehicle count */}
+          <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="flex gap-2" role="tablist" aria-label="Filter by make">
+              {FILTERS.map((f) => {
+                const active = f.make === selected
+                return (
+                  <Link
+                    key={f.label}
+                    href={f.make ? `/cars?make=${f.make.toLowerCase()}` : '/cars'}
+                    role="tab"
+                    aria-selected={active}
+                    className={`px-5 py-2 rounded-full text-sm font-bold border transition-colors ${
+                      active
+                        ? 'bg-cyan-500 text-black border-cyan-500'
+                        : 'bg-gray-800 text-gray-300 border-gray-700 hover:border-cyan-500'
+                    }`}
+                  >
+                    {f.label}
+                  </Link>
+                )
+              })}
+            </div>
             <p className="text-gray-400">
-              Showing <span className="text-cyan-400 font-bold">{allTeslas.length}</span> vehicles
+              Showing <span className="text-cyan-400 font-bold">{cars.length}</span> {cars.length === 1 ? 'vehicle' : 'vehicles'}
             </p>
           </div>
 
+          {cars.length === 0 && (
+            <div className="bg-gray-800 border border-gray-700 rounded-xl p-8 text-center max-w-2xl mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-3">
+                No {selected ?? ''} vehicles listed right now
+              </h2>
+              <p className="text-gray-400 mb-6">
+                {selected === 'Rivian'
+                  ? 'Looking for an R1T or R1S? Tell us the model, trim and budget you have in mind, and ask us what we have coming.'
+                  : 'Tell us what you have in mind, and ask us what we have coming.'}
+              </p>
+              <div className="flex flex-wrap justify-center gap-4">
+                <a
+                  href="tel:2508288761"
+                  className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-bold rounded-full flex items-center space-x-2"
+                >
+                  <Phone className="w-5 h-5" />
+                  <span>Call 250-828-8761</span>
+                </a>
+                <Link href="/contact" className="px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white font-bold rounded-full">
+                  Ask About {selected ?? 'Availability'}
+                </Link>
+              </div>
+            </div>
+          )}
+
           {/* Vehicles Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {allTeslas.map((car) => (
+            {cars.map((car) => (
               <div key={car.id} className="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-cyan-500 transition-all hover:shadow-xl hover:shadow-cyan-500/10">
                 {/* Image */}
                 <Link href={`/cars/${car.id}`}>
                   <div className="relative h-56">
                     <CarImage
                       src={car.image}
-                      alt={`${car.year} Tesla ${car.model}`}
+                      alt={`${car.year} ${car.make} ${car.model}`}
                       className="hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute top-4 left-4 flex flex-wrap gap-2">
@@ -86,7 +140,7 @@ export default function CarsPage() {
                 <div className="p-5">
                   <Link href={`/cars/${car.id}`}>
                     <h3 className="text-xl font-bold text-white hover:text-cyan-400 transition-colors">
-                      {car.year} Tesla {car.model}
+                      {car.year} {car.make} {car.model}
                     </h3>
                   </Link>
 

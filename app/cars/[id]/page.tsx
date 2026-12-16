@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: PageProps): Metadata {
   const car = getTeslaById(params.id)
   if (!car) return {}
-  const name = `${car.year} Tesla ${car.model}`
+  const name = `${car.year} ${car.make} ${car.model}`
   return {
     title: `${name}, ${car.mileage.toLocaleString()} km | The EV Store Kamloops`,
     description: `${name} for sale at The EV Store in Kamloops, BC: $${car.price.toLocaleString()}, ${car.mileage.toLocaleString()} km. Call 250-828-8761 to ask about availability.`,
@@ -55,7 +55,7 @@ export default function CarDetailPage({ params }: PageProps) {
               <div className="relative h-96 rounded-xl overflow-hidden">
                 <CarImage
                   src={car.image}
-                  alt={`${car.year} Tesla ${car.model}`}
+                  alt={`${car.year} ${car.make} ${car.model}`}
                   priority
                 />
               </div>
@@ -86,7 +86,7 @@ export default function CarDetailPage({ params }: PageProps) {
               </div>
 
               <h1 className="text-4xl font-bold text-white mb-2">
-                {car.year} Tesla {car.model}
+                {car.year} {car.make} {car.model}
               </h1>
               
               <div className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 mb-6">

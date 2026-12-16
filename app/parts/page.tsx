@@ -13,7 +13,7 @@ const partsCategories = [
   {
     icon: Cpu,
     title: 'Electronics',
-    items: ['Autopilot Cameras', 'Touchscreens', 'ECU Units', 'Sensors']
+    items: ['Driver-Assist Cameras', 'Touchscreens', 'ECU Units', 'Sensors']
   },
   {
     icon: Car,
@@ -28,8 +28,8 @@ const partsCategories = [
 ]
 
 export const metadata: Metadata = {
-  title: 'EV Parts & Accessories in Kamloops | The EV Store',
-  description: 'Ask The EV Store in Kamloops about parts and accessories for your EV. Call 250-828-8761 or send a request.',
+  title: 'Tesla & Rivian Parts in Kamloops | The EV Store',
+  description: 'Ask The EV Store in Kamloops about Tesla and Rivian parts and accessories. Call 250-828-8761 or send a request with your VIN.',
 }
 
 export default function PartsPage() {
@@ -42,8 +42,29 @@ export default function PartsPage() {
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Parts & Accessories</h1>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Genuine Tesla parts and aftermarket accessories. We stock components for all Tesla models.
+              Tesla and Rivian parts, OEM and aftermarket. We stock components for Tesla models and source parts for the Rivian R1T and R1S.
             </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            {[
+              { name: 'Tesla', models: 'Model S, Model 3, Model X, Model Y' },
+              { name: 'Rivian', models: 'R1T, R1S' },
+            ].map((make) => (
+              <div key={make.name} className="bg-gray-800/50 p-6 rounded-xl border border-gray-700 flex items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-xl font-bold text-white">{make.name} parts</h2>
+                  <p className="text-gray-400 text-sm mt-1">{make.models}</p>
+                </div>
+                <Link
+                  href="/contact"
+                  className="shrink-0 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm font-bold rounded-full flex items-center"
+                >
+                  Request
+                  <ChevronRight className="w-4 h-4 ml-1" />
+                </Link>
+              </div>
+            ))}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
@@ -70,7 +91,7 @@ export default function PartsPage() {
           <div className="bg-gradient-to-r from-cyan-500/10 to-blue-600/10 border border-cyan-500/20 rounded-xl p-8 text-center">
             <h2 className="text-2xl font-bold text-white mb-4">Need a Specific Part?</h2>
             <p className="text-gray-400 mb-6">
-              We can source hard-to-find Tesla parts. Contact us with your VIN and part number.
+              We can source hard-to-find Tesla and Rivian parts. Contact us with your VIN and part number.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a 

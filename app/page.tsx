@@ -58,7 +58,7 @@ export default function Home() {
                 <Wrench className="w-8 h-8 text-cyan-400" />
               </div>
               <h3 className="text-xl font-bold text-white mb-2">Full Service Center</h3>
-              <p className="text-gray-400">Expert Tesla service, repairs, and maintenance by certified technicians.</p>
+              <p className="text-gray-400">Tesla and Rivian service, repairs and maintenance at our Kamloops shop.</p>
             </div>
             <div className="text-center p-6">
               <div className="w-16 h-16 bg-cyan-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -92,7 +92,7 @@ export default function Home() {
                   <div className="relative h-48">
                     <CarImage
                       src={car.image}
-                      alt={`${car.year} Tesla ${car.model}`}
+                      alt={`${car.year} ${car.make} ${car.model}`}
                       className="group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute top-4 left-4">
@@ -112,7 +112,7 @@ export default function Home() {
                   </div>
                   <div className="p-4">
                     <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">
-                      {car.year} Tesla {car.model}
+                      {car.year} {car.make} {car.model}
                     </h3>
                     <div className="flex items-center space-x-4 mt-2 text-sm text-gray-400">
                       <span>{car.mileage.toLocaleString()} km</span>
@@ -162,7 +162,7 @@ export default function Home() {
               <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-cyan-500 transition-all text-center">
                 <Battery className="w-12 h-12 text-cyan-400 mx-auto mb-4 group-hover:scale-110 transition-transform" />
                 <h3 className="text-lg font-bold text-white mb-2">Parts & Accessories</h3>
-                <p className="text-gray-400 text-sm">Genuine Tesla parts and aftermarket accessories</p>
+                <p className="text-gray-400 text-sm">Tesla and Rivian parts, OEM and aftermarket</p>
               </div>
             </Link>
             <Link href="/services" className="group">

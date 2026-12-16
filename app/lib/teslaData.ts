@@ -1,5 +1,8 @@
+export type Make = 'Tesla' | 'Rivian'
+
 export interface Tesla {
   id: number
+  make: Make
   model: string
   year: number
   price: number
@@ -30,6 +33,7 @@ export interface Tesla {
 export const allTeslas: Tesla[] = [
   {
     id: 1,
+    make: 'Tesla',
     model: 'Model S Plaid',
     year: 2023,
     price: 80000,
@@ -58,6 +62,7 @@ export const allTeslas: Tesla[] = [
   },
   {
     id: 2,
+    make: 'Tesla',
     model: 'Model 3 Performance',
     year: 2022,
     price: 54900,
@@ -86,6 +91,7 @@ export const allTeslas: Tesla[] = [
   },
   {
     id: 3,
+    make: 'Tesla',
     model: 'Model Y Long Range',
     year: 2023,
     price: 67900,
@@ -114,6 +120,7 @@ export const allTeslas: Tesla[] = [
   },
   {
     id: 4,
+    make: 'Tesla',
     model: 'Model X Plaid',
     year: 2022,
     price: 112900,
@@ -142,6 +149,7 @@ export const allTeslas: Tesla[] = [
   },
   {
     id: 5,
+    make: 'Tesla',
     model: 'Model 3 Standard Range',
     year: 2021,
     price: 37900,

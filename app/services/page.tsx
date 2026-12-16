@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import { Wrench, Battery, Zap, Shield, Phone } from 'lucide-react'
+import { Wrench, Battery, Zap, Shield, Phone, Car } from 'lucide-react'
 import Link from 'next/link'
 
 const services = [
@@ -31,9 +31,20 @@ const services = [
   }
 ]
 
+const makes = [
+  {
+    name: 'Tesla',
+    models: ['Model S', 'Model 3', 'Model X', 'Model Y'],
+  },
+  {
+    name: 'Rivian',
+    models: ['R1T', 'R1S'],
+  },
+]
+
 export const metadata: Metadata = {
-  title: 'EV Service & Repairs in Kamloops | The EV Store',
-  description: 'EV maintenance, battery service, charging system repairs and body work at 419 Mount Paul Way, Kamloops. Call 250-828-8761.',
+  title: 'Tesla & Rivian Service and Repairs in Kamloops | The EV Store',
+  description: 'Tesla and Rivian maintenance, battery service, charging system repairs and body work at 419 Mount Paul Way, Kamloops. Call 250-828-8761.',
 }
 
 export default function ServicesPage() {
@@ -46,11 +57,31 @@ export default function ServicesPage() {
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Service & Repairs</h1>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Expert Tesla service and repairs in Kamloops. Our technicians are trained to work on all Tesla models.
+              Tesla and Rivian service and repairs in Kamloops. We work on all Tesla models and the Rivian R1T and R1S.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            {makes.map((make) => (
+              <div key={make.name} className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                <div className="flex items-center space-x-3 mb-4">
+                  <div className="w-10 h-10 bg-cyan-500/10 rounded-lg flex items-center justify-center">
+                    <Car className="w-5 h-5 text-cyan-400" />
+                  </div>
+                  <h2 className="text-xl font-bold text-white">{make.name}</h2>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {make.models.map((model) => (
+                    <span key={model} className="px-3 py-1 bg-cyan-500/10 text-cyan-400 border border-cyan-400/30 text-sm rounded-full">
+                      {model}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
             {services.map((service, idx) => (
               <div key={idx} className="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-cyan-500 transition-all">
                 <div className="flex items-start justify-between mb-4">
@@ -64,11 +95,14 @@ export default function ServicesPage() {
               </div>
             ))}
           </div>
+          <p className="text-gray-500 text-sm mb-12">
+            Starting prices are for Tesla. For Rivian R1T and R1S work, call or send us a request for a quote.
+          </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700 text-center">
               <h4 className="text-lg font-bold text-white mb-2">Why Choose Us?</h4>
-              <p className="text-gray-400 text-sm">Tesla-trained technicians with years of experience</p>
+              <p className="text-gray-400 text-sm">Tesla and Rivian specialists with years of EV experience</p>
             </div>
             <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700 text-center">
               <h4 className="text-lg font-bold text-white mb-2">Genuine Parts</h4>
