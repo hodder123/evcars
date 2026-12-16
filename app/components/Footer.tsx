@@ -17,6 +17,11 @@ export default function Footer() {
             <p className="text-gray-400 mb-4">
               Your trusted source for pre-owned Tesla vehicles in Kamloops, BC. Quality inspected, competitively priced.
             </p>
+            <p className="text-gray-400 mb-4">
+              The EV Store is part of{' '}
+              <a href="https://crutech.ca" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300">CRU-Tech Auto</a>,
+              {' '}the Kamloops autobody, mechanical and tire shop.
+            </p>
             <div className="space-y-2">
               <a href="tel:2508288761" className="flex items-center space-x-2 text-gray-300 hover:text-cyan-400 transition-colors">
                 <Phone className="w-4 h-4" />
@@ -82,8 +87,7 @@ export default function Footer() {
         <div className="border-t border-gray-800 mt-8 pt-8 text-center">
           <p className="text-gray-500 text-sm">
             © {new Date().getFullYear()} The EV Store. All rights reserved. | 
-            <Link href="/privacy" className="hover:text-cyan-400 ml-2">Privacy Policy</Link> | 
-            <Link href="/terms" className="hover:text-cyan-400 ml-2">Terms of Service</Link>
+            <Link href="/privacy" className="hover:text-cyan-400 ml-2">Privacy Policy</Link>
           </p>
         </div>
       </div>

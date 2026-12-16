@@ -20,6 +20,11 @@ export default function AboutPage() {
             <div>
               <h2 className="text-2xl font-bold text-white mb-4">Our Story</h2>
               <p className="text-gray-400 mb-4">
+                The EV Store is part of{' '}
+                <a href="https://crutech.ca" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300">CRU-Tech Auto</a>,
+                {' '}the Kamloops shop for autobody and collision repair, mechanical work, detailing and tires. We share the same location at 419 Mount Paul Way.
+              </p>
+              <p className="text-gray-400 mb-4">
                 The EV Store was founded with a simple mission: to make premium electric vehicles accessible to everyone in Kamloops and the surrounding region. We believe in the future of sustainable transportation and are committed to helping our customers make the switch to electric.
               </p>
               <p className="text-gray-400 mb-4">

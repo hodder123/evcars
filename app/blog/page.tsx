@@ -2,45 +2,8 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Link from 'next/link'
 import { Calendar, User, ArrowRight } from 'lucide-react'
+import { blogPosts } from '../lib/blogPosts'
 
-const blogPosts = [
-  {
-    id: 1,
-    title: '5 Things to Check When Buying a Used Tesla',
-    excerpt: 'Learn the key inspection points to ensure you\'re getting a quality pre-owned Tesla. From battery health to service history, we cover it all.',
-    author: 'EV Store Team',
-    date: 'Feb 20, 2025',
-    category: 'Buying Guide',
-    readTime: '5 min read'
-  },
-  {
-    id: 2,
-    title: 'Tesla Battery Health: What You Need to Know',
-    excerpt: 'Understanding Tesla battery degradation, range expectations, and how to maintain optimal battery performance over time.',
-    author: 'EV Store Team',
-    date: 'Feb 15, 2025',
-    category: 'Maintenance',
-    readTime: '7 min read'
-  },
-  {
-    id: 3,
-    title: 'Charging Your Tesla in Kamloops: A Complete Guide',
-    excerpt: 'Everything you need to know about charging your Tesla in Kamloops and the surrounding area, including Supercharger locations and home charging setup.',
-    author: 'EV Store Team',
-    date: 'Feb 10, 2025',
-    category: 'Charging',
-    readTime: '6 min read'
-  },
-  {
-    id: 4,
-    title: 'Model 3 vs Model Y: Which Tesla is Right for You?',
-    excerpt: 'A detailed comparison of Tesla\'s most popular models to help you decide which one fits your lifestyle and needs.',
-    author: 'EV Store Team',
-    date: 'Feb 5, 2025',
-    category: 'Comparison',
-    readTime: '8 min read'
-  }
-]
 
 export default function BlogPage() {
   return (
